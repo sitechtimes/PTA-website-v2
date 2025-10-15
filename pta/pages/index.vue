@@ -1,11 +1,18 @@
 <template>
-    <Landing/>
+  <Landing />
     <div class="mx-10">
-        <MiddleSection/>
+        <MiddleSection
+          :aboutUs="aboutUsContent"
+          :activitiesContent="activitiesContent"
+        />
+        <Resources/>
     </div>
 </template>
 
 <script setup>
-</script>
+const { aboutUsContent, activitiesContent } = await fetchTextData();
 
+
+
+</script>
 <style scoped></style>

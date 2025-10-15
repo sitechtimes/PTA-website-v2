@@ -1,17 +1,37 @@
 <template>
-    <div>
-        <h2 class="font-bold text-lg md:text-2xl">PARENT VOLUNTEER OPPORTUNITIES</h2>
-        <p class="text-md md:text-xl my-4">If you would like to volunteer at PTA events, please print out the attached volunteer form and submit to the
-            PTA Room or email it to sitechpta@gmail.com.</p>
-        <p class="text-md md:text-xl my-4">Be part of the SI TECH PTA Grant Committee</p>
-        <p class="text-md md:text-xl my-4">The grants committee researches and applies for grants to help fund school programs and activities including
-            classroom/school upgrades, art, technology, maker-space, and the library. We reach out to foundations and
-            corporations.</p>
-        <p class="text-md md:text-xl my-4">Volunteers are needed to research grant opportunities or help write the grant proposals. No prior experience
-            is necessary, time commitment is contingent on grant deadlines.</p>
-        <p class="text-md md:text-xl my-4">Please email SITHSptagrantcommittee@gmail.com if interested.</p>
+    <div v-if="joinUsContent" class="text-md md:text-xl my-4">
+      <PortableText :value="joinUsContent" :components="myPortableTextComponents" />
     </div>
 </template>
 
 <script setup>
+import { h } from 'vue';
+import { PortableText } from '@portabletext/vue';
+
+const { joinUsContent } = await fetchTextData(); 
+
+const myPortableTextComponents = {
+    block: {
+        normal: ({ index }, { slots }) => {
+            if (index === 0) {
+                return h('p', { style: 'font-weight: bold; font-size: 1.5rem' }, slots.default?.());
+            }
+            else {
+                return h('p', { class: 'my-4' }, slots.default?.());
+            }
+        },
+        h2: (_, { slots }) => {
+            return h('h2', { class: 'font-bold text-lg md:text-2xl' }, slots.default?.());
+        }
+    },
+    marks: {
+        link: ({ value }, { slots }) => {
+            const rel = !value.href.startsWith('/') ? 'noreferrer noopener' : undefined;
+            return h('a', { href: value.href, rel, class: 'hover:underline font-medium text-blue-600' }, slots.default?.());
+        },
+    },
+};
 </script>
+
+<style scoped>
+</style>
